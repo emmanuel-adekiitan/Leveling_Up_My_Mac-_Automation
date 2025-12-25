@@ -1,0 +1,4 @@
+---
+# roles/workstation/handlers/main.yml
+- name: Restart Finder
+  ansible.builtin.shell: killall Finder

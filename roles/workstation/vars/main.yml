@@ -1,0 +1,10 @@
+---
+# roles/workstation/vars/main.yml
+homebrew_cli_apps:
+  - wget
+  - git
+  - tree
+homebrew_gui_apps:
+  - visual-studio-code
+  - google-chrome
+  - iterm2

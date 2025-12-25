@@ -1,0 +1,24 @@
+---
+# roles/workstation/tasks/main.yml
+- name: Install CLI tools
+  community.general.homebrew:
+    name: "{{ homebrew_cli_apps }}"
+    state: present
+  
+- name: Install GUI apps
+  community.general.homebrew_cask:
+    name: "{{ homebrew_gui_apps }}"
+    state: present
+    install_options: "force"
+  register: result
+  until: result is succeeded
+  retries: 3    # Try 3 times
+  delay: 5      # Wait 5 seconds between tries
+
+- name: Show hidden files in Finder
+  ansible.builtin.shell: defaults write com.apple.finder AppleShowAllFiles -bool YES
+  notify: Restart Finder
+
+- name: Show all file extensions
+  ansible.builtin.shell: defaults write NSGlobalDomain AppleShowAllExtensions -bool YES
+  notify: Restart Finder
